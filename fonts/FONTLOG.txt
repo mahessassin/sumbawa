@@ -1,0 +1,52 @@
+FONTLOG untuk font SateraJontal2Family 
+
+Berkas ini menyediakan informasi rinci mengenai perangkat lunak font SateraJontal2Family.
+Informasi ini harus didistribusikan bersama berkas font SateraJontal2Family maupun karya turunannya.
+
+Informasi Dasar
+
+SateraJontal2Family merupakan font berbasis ANSI yang mendukung bahasa-bahasa Nusantara dengan menggunakan slot Unicode Latin untuk ditempati glif aksara daerah.
+
+Dokumentasi dapat Anda temukan di:
+instagram.com/writingtradition.id
+bit.ly/Font_MenulisTradisi
+
+Untuk berkontribusi dalam proyek ini sila hubungi
+ridwanmaul768@gmail.com
+writingtradition.id@gmail.com
+
+Changelog
+
+24 Jan 2023 (Ridwan Maulana)SateraJontal2Family versi 1.0.4
+- Rilis ulang dalam lisensi Open Font
+
+Mengetahui,
+
+Bila Anda membuat modifikasi atas berkas font ini, tambahkanlah nama Anda (N), surel (E), Website (jika ada) (W), dan deskripsi (D). Daftar ini disusun berdasarkan alfabet.
+
+N: Ridwan Maulana
+E: ridwanmaul768@gmail.com
+W: writingtradition.blogspot.com
+D: Pencipta & pendesain glif awal
+
+Writing Tradition Project adalah proyek penyediaan font aksara-aksara Nusantara yang masih minim pengembangan.
+
+Catatan Versi Modifikasi: Lawas
+
+Lawas adalah Versi Modifikasi dari SateraJontal2Family (SateraJontal2-Regular 1.0.4)
+di atas, dibuat untuk situs https://aksara.terus.in/sumbawa/. Karena "SateraJontal2Family"
+adalah Reserved Font Name, versi ini memakai nama Lawas.
+
+26 Des 2026 (Mahesa Muhammad Elba) Lawas versi 1.0
+- Glif dipindah dari slot huruf Latin ke kode Unicode Bugis (Lontara) U+1A00–U+1A1B,
+  sesuai usulan L2/16-096 (Pandey 2016); tanda pemati di U+1A1B, tanda ulang di U+A9CF
+- Huruf serapan (kha, qa, sya, za, fa, dha) dan ragam Ano Rawi/Ano Siyop (ja, ra, a)
+  memakai huruf dasar + pemilih variasi U+FE00–U+FE02 (cmap format 14)
+- Slot huruf Latin dan fitur frac/clig font asli dibuang
+- Ditambah jangkar GPOS (mark-to-base) agar tanda i, u, dan pemati tepat di tengah huruf
+- Ditambah pallawa (U+1A1E), tanda akhir bagian (U+1A1F), dan lingkaran putus-putus (U+25CC)
+- Skala em diubah dari 2048 ke 1000
+
+N: Mahesa Muhammad Elba
+W: https://aksara.terus.in/sumbawa/
+D: Pengodean Unicode Bugis, pemilih variasi, dan penempatan tanda vokal (Lawas)

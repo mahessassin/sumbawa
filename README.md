@@ -23,7 +23,7 @@ Satera Jontal **belum ada di Unicode**. Menurut Pandey (2016, [L2/16-096](https:
 | ja/ra/a + FE01 | ragam **Ano Rawi** (Sumbawa barat) |
 | ja/a + FE02 | ragam **Ano Siyop** (Sumbawa timur) |
 
-Huruf serapan dan ragam huruf memakai pemilih variasi (*variation selector*, tabel cmap format 14), jadi di tempat lain tetap terbaca sebagai huruf dasarnya (misalnya qa sebagai ka). Bentuk hurufnya mengikuti tabel L2/16-096 dan tabel Ridwan Maulana di Omniglot, digambar ulang dengan goresan bersudut. Fontnya dibangun oleh `_alat/buat-font.py` dengan FontForge (`fontforge -lang=py -script _alat/buat-font.py`).
+Huruf serapan dan ragam huruf memakai pemilih variasi (*variation selector*, tabel cmap format 14), jadi di tempat lain tetap terbaca sebagai huruf dasarnya (misalnya qa sebagai ka). Glifnya berasal dari font **SateraJontal 2** karya Ridwan Maulana ([Writing Tradition Project](https://bit.ly/Font_MenulisTradisi), SIL Open Font License 1.1), yang aslinya menaruh aksara di slot huruf Latin; berkas asli beserta OFL.txt dan FONTLOG.txt-nya ada di `_alat/sumber/`. Lawas adalah Versi Modifikasinya: glif dipindah ke kode di atas, ditambah jangkar tanda vokal, pallawa, dan tanda akhir bagian. Karena "SateraJontal2Family" adalah Reserved Font Name, font turunan ini diberi nama Lawas. Fontnya dibangun oleh `_alat/buat-font.py` dengan FontForge (`fontforge -lang=py -script _alat/buat-font.py`).
 
 ## Cara kerja
 
@@ -33,7 +33,7 @@ Situs ini hanya berisi HTML, CSS, dan JavaScript biasa. Mesin alih aksara ada di
 
 - **Kode program**: MIT
 - **Materi dan tulisan**: CC BY-NC-SA 4.0
-- **Font Lawas**: SIL Open Font License 1.1
+- **Font Lawas** (turunan font SateraJontal 2 karya Ridwan Maulana): SIL Open Font License 1.1
 
 Rinciannya ada di [LICENSE](LICENSE).
 

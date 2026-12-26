@@ -1,8 +1,12 @@
-Copyright 2026 Mahesa Muhammad Elba (https://aksara.terus.in/sumbawa)
+Copyright (c) <2023>, <Ridwan Maulana> (<bit.ly/Font_MenulisTradisi|writingtradition.id@gmail.com>),
+with Reserved Font Name SateraJontal2Family.
+
+Copyright (c) 2026, Mahesa Muhammad Elba (https://aksara.terus.in/sumbawa),
+modifikasi: font Lawas (dipindah ke kode Unicode Bugis dengan pemilih variasi, ditambah jangkar tanda vokal).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

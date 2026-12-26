@@ -1,7 +1,10 @@
 # Membuat font "Lawas": huruf Satera Jontal (aksara Sumbawa) pada kode Unicode Bugis/Lontara (U+1A00–U+1A1F).
+# Lawas adalah Versi Modifikasi (SIL Open Font License 1.1) dari font SateraJontal 2 karya Ridwan Maulana
+# (Writing Tradition Project, bit.ly/Font_MenulisTradisi); berkas aslinya ada di _alat/sumber/.
+# Font asli menaruh aksara di slot huruf Latin (k = ka, i = tanda i, ...). Di sini glifnya dipindah ke kode Unicode,
+# slot Latin dibuang, dan ditambah jangkar GPOS agar tanda vokal atas/bawah tepat di tengah huruf.
 # Satera Jontal belum ada di Unicode. Pandey (2016, L2/16-096 "Representing Sumbawa in Unicode") menjelaskan bahwa
-# aksara ini perluasan Bugis: 12 huruf sama, 7 huruf (ga nga pa ba ca ya la) berbeda bentuk, ditambah 6 huruf serapan
-# dan satu tanda pemati. Maka:
+# aksara ini perluasan Bugis, maka:
 #   - huruf yang sama atau hanya beda bentuk memakai kode Bugis-nya;
 #   - tanda pemati memakai U+1A1B (tanda pepet Bugis, tidak dipakai di Sumbawa), sama seperti font Sangaji Kai (Bima);
 #   - huruf serapan dan ragam huruf memakai huruf dasar + pemilih variasi (variation selector, tabel cmap format 14),
@@ -9,110 +12,35 @@
 #       ka+FE00 = kha   ka+FE01 = qa   sa+FE00 = sya   ja+FE00 = za   pa+FE00 = fa   da+FE00 = dha
 #       ja/ra/a + FE01 = ragam Ano Rawi (barat), ja/a + FE02 = ragam Ano Siyop (timur)
 #   - tanda ulang memakai U+A9CF (pangrangkep), sesuai L2/16-096.
-# Bentuk huruf mengikuti tabel L2/16-096 dan tabel Omniglot (Ridwan Maulana), digambar ulang dengan goresan bersudut.
-# Nama font dari lawas, puisi lisan Sumbawa yang biasa ditulis dengan Satera Jontal.
+# "SateraJontal2Family" adalah Reserved Font Name milik font asli, jadi font turunan ini memakai nama lain: Lawas
+# (puisi lisan Sumbawa yang biasa ditulis dengan Satera Jontal).
 # Jalankan: fontforge -lang=py -script _alat/buat-font.py
-import fontforge, os, psMat, math
+import fontforge, psMat, os, math
 
 AKAR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TEBAL = 44
-H = 300              # tinggi badan huruf
-SISI = 40
-
-f = fontforge.font()
-f.encoding = 'UnicodeFull'
-f.fontname, f.familyname, f.fullname = 'Lawas-Regular', 'Lawas', 'Lawas Regular'
-f.copyright = 'Copyright 2026 Mahesa Muhammad Elba. Licensed under the SIL Open Font License 1.1.'
-f.version = '0.1'
-f.em = 1000
-f.ascent, f.descent = 850, 250
-f.os2_winascent, f.os2_windescent = 950, 350
-f.hhea_ascent, f.hhea_descent = 950, -350
-f.os2_typoascent, f.os2_typodescent, f.os2_typolinegap = 850, -250, 0
+f = fontforge.open(os.path.join(AKAR, '_alat', 'sumber', 'SateraJontal2-Regular.ttf'))
+f.em = 1000               # skala ulang dari 2048
+f.is_quadratic = False    # kerja dengan kurva kubik; diubah lagi saat dibuat TTF
 SKRIP = (('DFLT', ('dflt',)), ('bugi', ('dflt',)), ('java', ('dflt',)))
+JARAK = 45                # jarak jangkar dari tepi huruf
+
+# Slot Latin font asli (lihat bagan "Huruf – Aksara – Keyboard") → kode Unicode Bugis
+HURUF = {'k': 0x1A00, 'g': 0x1A01, 'N': 0x1A02, 'p': 0x1A04, 'b': 0x1A05, 'm': 0x1A06, 't': 0x1A08, 'd': 0x1A09,
+         'n': 0x1A0A, 'c': 0x1A0C, 'j': 0x1A0D, 'Y': 0x1A0E, 'y': 0x1A10, 'r': 0x1A11, 'l': 0x1A12, 'w': 0x1A13,
+         's': 0x1A14, 'a': 0x1A15, 'h': 0x1A16}
+# Huruf serapan dan ragam huruf: slot Latin → (huruf dasar, pemilih variasi, nama glif)
+VARIASI = {'K': (0x1A00, 0xFE00, 'sj-kha'), 'q': (0x1A00, 0xFE01, 'sj-qa'), 'S': (0x1A14, 0xFE00, 'sj-sya'),
+           'z': (0x1A0D, 0xFE00, 'sj-za'), 'f': (0x1A04, 0xFE00, 'sj-fa'), 'D': (0x1A09, 0xFE00, 'sj-dha'),
+           'J': (0x1A0D, 0xFE01, 'sj-ja-rawi'), 'L': (0x1A0D, 0xFE02, 'sj-ja-siyop'),
+           'R': (0x1A11, 0xFE01, 'sj-ra-rawi'), 'H': (0x1A15, 0xFE01, 'sj-a-rawi'), 'A': (0x1A15, 0xFE02, 'sj-a-siyop')}
+TANDA = {'i': (0x1A17, 'atas'), 'u': (0x1A18, 'bawah'), 'x': (0x1A1B, 'atas')}   # tanda i, u, pemati
+BERJARAK = {'e': 0x1A19, 'o': 0x1A1A, 'Z': 0xA9CF}                             # tanda é (di depan), o (di belakang), tanda ulang
 
 
-def C(x1, y1, x2, y2, x, y):
-    return ('c', x1, y1, x2, y2, x, y)
-
-
-def gambar(g, jalur, tebal=TEBAL, titik_=(), tutup=()):
-    lapis = fontforge.layer()
-    for k, gores in enumerate(jalur):
-        c = fontforge.contour()
-        c.moveTo(*gores[0])
-        for t in gores[1:]:
-            if t[0] == 'c': c.cubicTo((t[1], t[2]), (t[3], t[4]), (t[5], t[6]))
-            else: c.lineTo(*t)
-        if k in tutup: c.closed = True
-        lapis += c
-    if jalur:
-        lapis = lapis.stroke('circular', tebal, 'butt', 'miter')
-    for x, y, r in titik_:
-        k = r * 0.5523
-        c = fontforge.contour()
-        c.moveTo(x, y + r)
-        c.cubicTo((x + k, y + r), (x + r, y + k), (x + r, y)); c.cubicTo((x + r, y - k), (x + k, y - r), (x, y - r))
-        c.cubicTo((x - k, y - r), (x - r, y - k), (x - r, y)); c.cubicTo((x - r, y + k), (x - k, y + r), (x, y + r))
-        c.closed = True
-        lapis += c
-    g.layers['Fore'] = g.layers['Fore'] + lapis
-    g.removeOverlap()
-
-
-T = 30   # jari-jari titik
-N_ = [(0, 50), (85, 250), (170, 50), (255, 250)]                       # bentuk N: pa, ga, ca, la
-M_ = [(0, 50), (75, 250), (150, 110), (225, 250), (300, 50)]           # bentuk M: wa, a
-BELAH = [(0, 150), (75, 250), (150, 150), (75, 50), (0, 150)]          # belah ketupat
-KONS = {
-    # nama: (kode, variasi, jalur, titik, kontur tertutup)
-    'ka':   (0x1A00, None, [[(0, 50), (85, 250)], [(95, 50), (180, 250)]], (), ()),
-    'ga':   (0x1A01, None, [N_], [(85, 105, T * .85)], ()),
-    'nga':  (0x1A02, None, [[(0, 50), (115, 250), (185, 225)], [(70, 170), (190, 50)]], (), ()),
-    'pa':   (0x1A04, None, [N_], (), ()),
-    'ba':   (0x1A05, None, [[(0, 150), (40, 250), (105, 50), (170, 250), (235, 50), (300, 250)]], (), ()),
-    'ma':   (0x1A06, None, [[(0, 250), (105, 50), (210, 250)]], (), ()),
-    'ta':   (0x1A08, None, [[(0, 50), (115, 250), (230, 50)]], (), ()),
-    'da':   (0x1A09, None, [[(0, 250), (105, 50), (210, 250)]], [(105, 215, T)], ()),
-    'na':   (0x1A0A, None, [[(0, 50), (115, 250), (230, 50)]], [(115, 85, T)], ()),
-    'ca':   (0x1A0C, None, [N_, [(185, 155), (225, 245)]], (), ()),
-    'ja':   (0x1A0D, None, [[(0, 50), (95, 250), (215, 250), (150, 140), (55, 140)]], (), ()),
-    'nya':  (0x1A0E, None, [[(0, 50), (75, 250), (150, 120), (225, 250), (300, 50)], [(110, 210), (150, 150), (190, 210)]], (), ()),
-    'ya':   (0x1A10, None, [[(0, 50), (200, 250)], [(0, 250), (200, 50)]], (), ()),
-    'ra':   (0x1A11, None, [[(0, 50), (110, 160), (220, 50)], [(0, 150), (110, 260), (220, 150)]], (), ()),
-    'la':   (0x1A12, None, [N_, [(-20, 175), (30, 255), (95, 300)]], (), ()),
-    'wa':   (0x1A13, None, [M_], (), ()),
-    'sa':   (0x1A14, None, [BELAH], (), (0,)),
-    'a':    (0x1A15, None, [M_], [(150, 55, T)], ()),
-    'ha':   (0x1A16, None, [[(0, 150), (75, 250), (150, 150), (75, 50), (0, 150)], [(150, 150), (225, 250), (300, 150), (225, 50), (150, 150)]], (), (0, 1)),
-    # Huruf serapan (huruf dasar + pemilih variasi)
-    'kha':  (0x1A00, 0xFE00, [[(0, 250), (200, 50)], [(100, 150), (0, 50)]], (), ()),
-    'qa':   (0x1A00, 0xFE01, [[(0, 250), (170, 150), (0, 50)]], (), ()),
-    'sya':  (0x1A14, 0xFE00, [[(300, 250), (110, 50), (0, 150), (110, 250), (300, 50)]], (), ()),
-    'za':   (0x1A0D, 0xFE00, [BELAH, [(0, 285), (150, 285)]], (), (0,)),
-    'fa':   (0x1A04, 0xFE00, [[(170, 250), (0, 150), (170, 50)]], (), ()),
-    'dha':  (0x1A09, 0xFE00, [[(0, 250), (190, 50), (300, 150), (190, 250), (0, 50)]], (), ()),
-    # Ragam Ano Rawi (Sumbawa barat) dan Ano Siyop (Sumbawa timur)
-    'ja.rawi':  (0x1A0D, 0xFE01, [[(0, 200), (40, 250), (90, 50), (160, 250), (230, 50), (300, 250)]], [(10, 120, T * .8)], ()),
-    'ja.siyop': (0x1A0D, 0xFE02, [[(150, 120), C(120, 40, 0, 50, 10, 120), C(20, 190, 130, 200, 150, 120), (230, 260)]], (), ()),
-    'ra.rawi':  (0x1A11, 0xFE01, [[(0, 250), (200, 250), (70, 50)], [(20, 190), (170, 190)]], (), ()),
-    'a.rawi':   (0x1A15, 0xFE01, [[(30, 250), (190, 250), (110, 160), C(220, 160, 220, 50, 110, 50), (20, 60)]], [(-30, 150, T * .8)], ()),
-    'a.siyop':  (0x1A15, 0xFE02, [], [(60, 150, 60)], ()),
-}
-
-
-def huruf(nama, kode, vs, jalur, titik_, tutup):
-    g = f.createChar(kode if vs is None else -1, 'sj-' + nama.replace('.', '-'))
-    if vs is not None:
-        g.altuni = ((kode, vs, 0),)
-    gambar(g, jalur, titik_=titik_, tutup=tutup)
-    x0, y0, x1, y1 = g.boundingBox()
-    g.transform(psMat.translate(SISI - x0, 0))
-    g.width = int(x1 - x0 + 2 * SISI)
-    cx = g.width / 2
-    g.addAnchorPoint('atas', 'base', cx, max(y1, H) + 50)
-    g.addAnchorPoint('bawah', 'base', cx, min(y0, 0) - 50)
-    g.glyphclass = 'baseglyph'
+def salin(dari, ke, nama=None):
+    f.selection.select(('unicode',), ord(dari)); f.copy()
+    g = f.createChar(ke) if nama is None else f.createChar(-1, nama)
+    f.selection.select(g.glyphname); f.paste()
     return g
 
 
@@ -123,58 +51,91 @@ f.addLookup('jangkar-bawah', 'gpos_mark2base', (), (('mark', SKRIP),), 'jangkar-
 f.addLookupSubtable('jangkar-bawah', 'jangkar-bawah-1')
 f.addAnchorClass('jangkar-bawah-1', 'bawah')
 
-for nama, (kode, vs, jalur, titik_, tutup) in KONS.items():
-    huruf(nama, kode, vs, jalur, titik_, tutup)
+TINGGI = 490              # tinggi badan huruf font asli (1000/2048 em); jangkar minimal setinggi ini
 
 
-# ---------------- Tanda ----------------
-def tanda(kode, nama, jangkar, jalur, titik_=(), tebal=TEBAL * 0.8):
-    g = f.createChar(kode, nama)
-    gambar(g, jalur, tebal=tebal, titik_=titik_)
+def jangkar_dasar(g):
+    x0, y0, x1, y1 = g.boundingBox()
+    g.glyphclass = 'baseglyph'
+    g.addAnchorPoint('atas', 'base', (x0 + x1) / 2, max(y1, TINGGI) + JARAK)
+    g.addAnchorPoint('bawah', 'base', (x0 + x1) / 2, min(y0, 0) - JARAK)
+
+
+for ch, kode in HURUF.items():
+    jangkar_dasar(salin(ch, kode))
+VAR_NAMA = []
+for ch, (kode, vs, nama) in VARIASI.items():
+    g = salin(ch, None, nama)
+    g.altuni = ((kode, vs, 0),)
+    jangkar_dasar(g); VAR_NAMA.append(nama)
+for ch, kode in BERJARAK.items():
+    jangkar_dasar(salin(ch, kode))
+for ch, (kode, jangkar) in TANDA.items():
+    g = salin(ch, kode)
+    x0, y0, x1, y1 = g.boundingBox()
+    # Font asli menggeser tanda ke kiri (ke atas huruf sebelumnya). Di sini tanda dipusatkan di x = 0;
+    # tanda atas bertumpu pada jangkar, tanda bawah menggantung dari jangkar.
+    g.transform(psMat.translate(-(x0 + x1) / 2, -y0 if jangkar == 'atas' else -y1))
     g.width = 0
     g.glyphclass = 'mark'
     g.addAnchorPoint(jangkar, 'mark', 0, 0)
-    return g
 
-def berjarak(kode, nama, jalur, titik_=(), tebal=TEBAL, sisi=24):
-    g = f.createChar(kode, nama)
-    gambar(g, jalur, tebal=tebal, titik_=titik_)
-    x0, y0, x1, y1 = g.boundingBox()
-    g.transform(psMat.translate(sisi - x0, 0))
-    g.width = int(x1 - x0 + 2 * sisi)
-    g.glyphclass = 'baseglyph'
-    g.addAnchorPoint('atas', 'base', g.width / 2, H + 50)
-    g.addAnchorPoint('bawah', 'base', g.width / 2, -50)
-    return g
 
-def tetes(atas):
-    # titik tanda i/u: tetesan runcing ke arah huruf
-    s = -1 if atas else 1
-    return [[(0, 0), C(26, s * -14, 30, s * -40, 0, s * -62), C(-30, s * -40, -26, s * -14, 0, 0)]]
+def lingkar(pen, x, y, r):
+    k = r * 0.5523
+    pen.moveTo((x, y + r)); pen.curveTo((x + k, y + r), (x + r, y + k), (x + r, y)); pen.curveTo((x + r, y - k), (x + k, y - r), (x, y - r))
+    pen.curveTo((x - k, y - r), (x - r, y - k), (x - r, y)); pen.curveTo((x - r, y + k), (x - k, y + r), (x, y + r)); pen.closePath()
 
-g = tanda(0x1A17, 'vokal-i', 'atas', [], titik_=[(0, 34, 30)])                          # i: titik di atas
-g = tanda(0x1A18, 'vokal-u', 'bawah', [], titik_=[(0, -34, 30)])                        # u: titik di bawah
-berjarak(0x1A19, 'vokal-e', [[(0, 70), (80, 210)]])                                     # e: garis miring di depan huruf
-berjarak(0x1A1A, 'vokal-o', [[(0, 210), (80, 70)]])                                     # o: garis miring di belakang huruf
-tanda(0x1A1B, 'pemati', 'atas', [[(-34, 40), (-6, 10), (40, 78)]], tebal=TEBAL * 0.55)  # pemati vokal: centang kecil di atas
-berjarak(0x1A1E, 'pallawa', [], titik_=[(0, 70, T), (60, 70, T), (30, 140, T)], sisi=40)   # pallawa: tiga titik
-berjarak(0x1A1F, 'akhir-bagian', [[(0, 150), (60, 250), (120, 150), (60, 50), (0, 150)], [(60, 290), (60, 10)]], tebal=TEBAL * 0.7, sisi=40)
-berjarak(0xA9CF, 'tanda-ulang', [[(0, 230), (40, 150), (150, 150)], [(110, 250), (150, 150), (110, 20)]], sisi=30)  # tanda ulang
 
+# Pallawa (U+1A1E) dan tanda akhir bagian (U+1A1F) tidak ada di font asli: titik-titik setebal titik huruf ga
+g = f.createChar(0x1A1E, 'pallawa'); pen = g.glyphPen()
+for x, y in [(70, 70), (180, 70), (125, 175)]: lingkar(pen, x, y, 42)
+pen = None; g.width = 250; jangkar_dasar(g)
+g = f.createChar(0x1A1F, 'akhir-bagian'); pen = g.glyphPen()
+for x, y in [(70, 245), (160, 335), (250, 245), (160, 155)]: lingkar(pen, x, y, 32)
+pen = None; g.width = 320; jangkar_dasar(g)
 # Lingkaran putus-putus untuk menampilkan tanda sendirian
-g = f.createChar(0x25CC, 'uni25CC')
-gambar(g, [], titik_=[(200 + 110 * math.cos(t * 0.5236), 150 + 110 * math.sin(t * 0.5236), 15) for t in range(12)])
-g.width = 400; g.glyphclass = 'baseglyph'
-g.addAnchorPoint('atas', 'base', 200, H + 50); g.addAnchorPoint('bawah', 'base', 200, -50)
+g = f.createChar(0x25CC, 'uni25CC'); pen = g.glyphPen()
+for t in range(12): lingkar(pen, 210 + 150 * math.cos(t * 0.5236), 245 + 150 * math.sin(t * 0.5236), 17)
+pen = None; g.width = 420; jangkar_dasar(g)
 
-for kode, lebar in [(0x20, 280), (0xA0, 280), (0x200B, 0), (0x200C, 0), (0x200D, 0)] + [(v, 0) for v in (0xFE00, 0xFE01, 0xFE02)]:
-    g = f.createChar(kode); g.width = lebar
+# Buang slot Latin dan fitur font asli (pecahan, ligatur Latin)
+for l in list(f.gsub_lookups):
+    f.removeLookup(l)
+SIMPAN = (set(HURUF.values()) | set(BERJARAK.values()) | {k for k, _ in TANDA.values()}
+          | {0x1A1E, 0x1A1F, 0x25CC, 0x20, 0xA0, 0x200B, 0x200C, 0x200D, 0xFE00, 0xFE01, 0xFE02})
+for g in list(f.glyphs()):
+    if g.glyphname == '.notdef' or g.glyphname in VAR_NAMA: continue
+    if g.unicode not in SIMPAN: f.removeGlyph(g)
+ADA = {g.unicode for g in f.glyphs()}
+for kode, lebar in [(0xA0, 280), (0x200B, 0), (0x200C, 0), (0x200D, 0), (0xFE00, 0), (0xFE01, 0), (0xFE02, 0)]:
+    if kode not in ADA:
+        f.createChar(kode).width = lebar
+for g in f.glyphs():
+    if g.unicode in (0x20, 0xA0): g.width = 280
+for g in f.glyphs():
+    if 0x1A00 <= g.unicode <= 0x1A1F: g.glyphname = 'bugi%04X' % g.unicode
+NAMA_LAIN = {0xA9CF: 'tanda-ulang', 0x20: 'space', 0xA0: 'uni00A0', 0x200B: 'uni200B', 0x200C: 'uni200C', 0x200D: 'uni200D',
+             0xFE00: 'uniFE00', 0xFE01: 'uniFE01', 0xFE02: 'uniFE02'}
+for g in f.glyphs():
+    if g.unicode in NAMA_LAIN: g.glyphname = NAMA_LAIN[g.unicode]
 
-# Perbesar semua huruf 1,4 kali agar sebanding dengan tinggi huruf Latin
-f.selection.all(); f.transform(psMat.scale(1.4))
-for kode in (0x20, 0xA0):
-    f.createChar(kode).width = 280
-f.selection.all(); f.round(); f.canonicalContours(); f.canonicalStart()
+f.fontname, f.familyname, f.fullname = 'Lawas-Regular', 'Lawas', 'Lawas Regular'
+f.version = '1.0'
+f.copyright = ('Copyright (c) 2018-2023, Ridwan Maulana (bit.ly/Font_MenulisTradisi), with Reserved Font Name SateraJontal2Family. '
+               'Copyright (c) 2026, Mahesa Muhammad Elba (aksara.terus.in/sumbawa): Lawas, a modified version moved to the Unicode Buginese block.')
+nama = [x for x in f.sfnt_names if x[1] == 'Trademark']
+f.sfnt_names = tuple(nama) + (
+    ('English (US)', 'Copyright', f.copyright),
+    ('English (US)', 'Family', 'Lawas'), ('English (US)', 'SubFamily', 'Regular'),
+    ('English (US)', 'Fullname', 'Lawas Regular'), ('English (US)', 'PostScriptName', 'Lawas-Regular'),
+    ('English (US)', 'Version', 'Version 1.0'),
+    ('English (US)', 'Designer', 'Ridwan Maulana (original glyphs); Mahesa Muhammad Elba (Unicode Buginese encoding, variation sequences, mark positioning)'),
+    ('English (US)', 'Vendor URL', 'https://aksara.terus.in/sumbawa/'),
+    ('English (US)', 'License', 'This Font Software is licensed under the SIL Open Font License, Version 1.1.'),
+    ('English (US)', 'License URL', 'https://openfontlicense.org'),
+)
+f.selection.all(); f.round()
 os.makedirs(os.path.join(AKAR, 'fonts'), exist_ok=True)
 for ext in ('woff2', 'ttf'):
     f.generate(os.path.join(AKAR, 'fonts', 'Lawas-Regular.' + ext))
