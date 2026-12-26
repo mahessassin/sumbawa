@@ -1,0 +1,14 @@
+{
+  "name": "Alih Aksara Satera Jontal",
+  "short_name": "Satera Jontal",
+  "description": "Alih aksara Latin ke Satera Jontal (aksara Sumbawa, ditulis dengan kode Unicode Bugis/Lontara) dan sebaliknya.",
+  "lang": "id",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f7",
+  "theme_color": "#9e2b4b",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
