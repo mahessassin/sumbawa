@@ -1,0 +1,61 @@
+slug: tanda-pemati
+nama: Tanda pemati dan huruf serapan
+label: lawas
+nama_panjang: Tanda pemati dan huruf serapan Satera Jontal
+judul: Tanda Pemati Satera Jontal dan Huruf Serapan Kha, Qa, Sya, Za, Fa, Dha
+deskripsi: Pelajaran 3 belajar Satera Jontal: tanda pemati untuk konsonan mati di akhir dan tengah kata, perbandingan dengan Lontara, huruf serapan kha, qa, sya, za, fa, dha, contoh kata Sumbawa, dan latihan interaktif. Gratis.
+ajarkan: Tanda pemati dan huruf serapan Satera Jontal
+ringkas: Tanda pemati untuk setiap konsonan tanpa vokal, dan huruf serapan untuk kata dari bahasa Arab.
+h1: Tanda pemati dan huruf serapan
+lead: Banyak kata Sumbawa punya konsonan tanpa vokal, seperti <i>-s</i> dalam <i>lawas</i> atau <i>m</i> dalam <i>Sumbawa</i>. Satera Jontal menulisnya dengan <b>tanda pemati</b>.
+=== isi
+  <section>
+    <h2>Tanda pemati</h2>
+    <p>Satera Jontal tidak punya pasangan dan tidak punya huruf gugus. Setiap konsonan yang tidak diikuti vokal ditulis dengan hurufnya, lalu diberi <b>tanda pemati</b> <span class="aks" data-aks="k"></span>, baik di akhir maupun di tengah kata.</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="lawas" data-sorot="&#x1A1B;"><i>lawas</i><small>puisi lisan</small></span>
+      <span class="kata" data-w="Sumbawa" data-sorot="&#x1A1B;"><i>Sumbawa</i></span>
+      <span class="kata" data-w="Dalam" data-sorot="&#x1A1B;"><i>Dalam</i><small>istana</small></span>
+      <span class="kata" data-w="Barapan" data-sorot="&#x1A1B;"><i>Barapan</i><small>pacuan</small></span>
+    </div>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Susunan</th></tr></thead>
+      <tbody>
+        <tr><td><i>Sumbawa</i></td><td class="aks" data-aks="Sumbawa"></td><td>sa + tanda u · ma + pemati · ba · wa</td></tr>
+        <tr><td><i>Sabalong</i></td><td class="aks" data-aks="Sabalong"></td><td>sa · ba · la + tanda o · nga + pemati</td></tr>
+        <tr><td><i>Kre</i></td><td class="aks" data-aks="Kre"></td><td>ka + pemati · ra + tanda e</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Bandingkan dengan Lontara.</b> Aksara Lontara tidak menulis konsonan akhir sama sekali. Satera Jontal menulisnya dengan tanda pemati, jadi <i>lawas</i> dan <i>lawa</i> bisa dibedakan.</p></div>
+  </section>
+
+  <section>
+    <h2>Huruf serapan</h2>
+    <p>Untuk kata dari bahasa Arab dan bahasa lain, ada enam huruf serapan dengan bentuk sendiri. Di komputer, huruf ini ditulis sebagai huruf dasar terdekat ditambah pemilih variasi, jadi di tempat lain <i>qa</i> terbaca sebagai <i>ka</i>.</p>
+    <div class="ngalagena">
+      <div class="ng"><span class="aks" data-aks="kha"></span><b>kha</b></div>
+      <div class="ng"><span class="aks" data-aks="qa"></span><b>qa</b></div>
+      <div class="ng"><span class="aks" data-aks="sya"></span><b>sya</b></div>
+      <div class="ng"><span class="aks" data-aks="za"></span><b>za</b></div>
+      <div class="ng"><span class="aks" data-aks="fa"></span><b>fa</b></div>
+      <div class="ng"><span class="aks" data-aks="dha"></span><b>dha</b></div>
+    </div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>1 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="tulis"><div class="latihan-kepala"><h3>2 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis <i>lawas Samawa</i> di alat dan lihat tanda pematinya.</p>
+      <a class="tombol" href="../../?teks=lawas%20Samawa#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const KATA = [['lawas', 'puisi lisan'], 'Sumbawa', ['Dalam', 'istana'], ['Barapan', 'pacuan'], 'Sabalong', 'Kre', 'pasar', 'jalan', 'ikan', 'gunung', 'kapal', 'syukur', 'Alang'];
+  const ubah = kit.ubahPola(/(?<=[aiueo])(ng|[smnlrkp])(?=[^aiueo]|$)/, ['ng', 's', 'm', 'n', 'l', 'r', 'k', 'p', ''], kit.ubahVokal(['a', 'i', 'u', 'e', 'o']));
+  kit.kata(document.getElementById('baca'), KATA, { ubah });
+  kit.kata(document.getElementById('tulis'), KATA, { mode: 'tulis', ubah });

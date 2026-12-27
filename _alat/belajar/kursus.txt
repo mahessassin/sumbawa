@@ -1,0 +1,22 @@
+slug: sumbawa
+nama: Satera Jontal
+sebut: aksara Satera Jontal
+lang: smw-Bugi
+menu_anchor: semboyan
+menu_nama: Samawa
+kredit: Satera Jontal ditampilkan dengan font <a href="NAIK/fonts/Lawas-Regular.ttf">Lawas</a>, turunan font SateraJontal 2 karya Ridwan Maulana (SIL Open Font License 1.1), dengan kode Unicode Bugis.
+kicker: samawa
+kicker_pelajaran: ka ga nga
+h1: Belajar <i>Satera Jontal</i>
+lead: Aksara Tana Samawa, yang dulu digoreskan di daun lontar. Dari mengenal <i>ka ga nga</i> sampai membaca <i>Sabalong Samalewa</i>.
+judul: Belajar Satera Jontal (Aksara Sumbawa) dari Dasar: Huruf, Tanda Vokal, dan Latihan Gratis
+deskripsi: Belajar membaca dan menulis Satera Jontal, aksara Sumbawa, dari dasar: huruf dasar, tanda vokal, tanda pemati, huruf serapan, sampai membaca Sabalong Samalewa dan Tana Samawa. {N} pelajaran gratis dengan contoh dan latihan interaktif.
+og_desk: Pelajaran gratis Satera Jontal, aksara Sumbawa, dengan contoh dan latihan interaktif.
+kursus_desk: Pelajaran gratis membaca dan menulis Satera Jontal (aksara Sumbawa): huruf dasar, tanda vokal, tanda pemati di akhir dan tengah kata, huruf serapan kha, qa, sya, za, fa, dha, ragam Ano Rawi dan Ano Siyop, sampai membaca kata-kata Sumbawa, dengan latihan interaktif.
+=== isi
+    <p><b>Satera Jontal</b> adalah aksara tradisional untuk menulis bahasa Sumbawa (<i>Basa Samawa</i>) di Pulau Sumbawa bagian barat, Nusa Tenggara Barat. <i>Satera</i> berarti tulisan dan <i>jontal</i> berarti daun lontar. Aksara ini berkerabat dekat dengan aksara <a href="../../lontara/">Lontara</a> dan aksara <a href="../../bima/">Bima</a>. Sekarang Satera Jontal diajarkan di sekolah sebagai muatan lokal dan dipakai untuk menulis <i>lawas</i>, puisi lisan Sumbawa.</p>
+    <p>Satera Jontal bersifat <b>silabis</b>: setiap huruf dasarnya sudah berbunyi <i>a</i>. Bunyi lain dibentuk dengan <b>tanda vokal</b>, dan konsonan tanpa vokal diberi <b>tanda pemati</b>.</p>
+    <div class="catatan">
+      <p><b>Tentang ejaan.</b> <i>e</i>, <i>é</i>, dan e pepet ditulis dengan tanda yang sama.</p>
+      <p><b>Tentang font.</b> Satera Jontal belum ada di Unicode, jadi situs ini memakai kode Unicode Bugis. Font Lawas menampilkan kode itu dengan bentuk Satera Jontal. Di tempat lain, teks yang disalin tampil sebagai aksara Lontara.</p>
+    </div>

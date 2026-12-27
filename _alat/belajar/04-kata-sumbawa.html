@@ -1,0 +1,46 @@
+slug: kata-sumbawa
+nama: Kata-kata Sumbawa
+label: tana samawa
+nama_panjang: Kata-kata Sumbawa: Sabalong Samalewa, Tana Samawa, dan budaya Samawa
+judul: Membaca Satera Jontal: Sabalong Samalewa, Tana Samawa, Dalam Loka
+deskripsi: Pelajaran 4 belajar Satera Jontal: membaca semboyan Sabalong Samalewa, Tana Samawa, Dalam Loka, Lawas, Barapan Kebo, dan Kre Alang dalam aksara Sumbawa, dengan latihan interaktif. Gratis.
+ajarkan: Membaca kata dan ungkapan dalam aksara Satera Jontal
+ringkas: Semua yang sudah dipelajari dipakai untuk membaca semboyan dan budaya Sumbawa.
+h1: Kata-kata Sumbawa
+lead: Sekarang kamu sudah mengenal huruf dasar, tanda vokal, dan tanda pemati. Saatnya membaca semboyan dan kata-kata budaya Sumbawa dalam aksaranya sendiri.
+=== isi
+  <section>
+    <h2>Semboyan dan budaya Sumbawa</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><i>Sabalong Samalewa</i></td><td class="aks" data-aks="Sabalong Samalewa"></td><td>Semboyan Kabupaten Sumbawa, kira-kira berarti membangun bersama secara seimbang dan serasi.</td></tr>
+        <tr><td><i>Tana Samawa</i></td><td class="aks" data-aks="Tana Samawa"></td><td>Tanah Sumbawa. Orang Sumbawa menyebut dirinya Tau Samawa.</td></tr>
+        <tr><td><i>Dalam Loka</i></td><td class="aks" data-aks="Dalam Loka"></td><td>Istana kayu Kesultanan Sumbawa di Sumbawa Besar.</td></tr>
+        <tr><td><i>Lawas</i></td><td class="aks" data-aks="Lawas"></td><td>Puisi lisan tradisional Sumbawa yang dilantunkan dalam upacara adat.</td></tr>
+        <tr><td><i>Barapan Kebo</i></td><td class="aks" data-aks="Barapan Kebo"></td><td>Pacuan kerbau di sawah berlumpur menjelang musim tanam padi.</td></tr>
+        <tr><td><i>Kre Alang</i></td><td class="aks" data-aks="Kre Alang"></td><td>Kain tenun songket khas Sumbawa dengan benang emas atau perak.</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p>Perhatikan <i>Sabalong</i>: <i>ng</i> di akhir ditulis <i>nga</i> + pemati. Pada <i>Kre</i>, <i>k</i> tanpa vokal juga diberi pemati, lalu <i>re</i>.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca"><div class="latihan-kepala"><h3>1 · Baca tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="arti"><div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+    <div class="latihan" id="tulis"><div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div><div class="isi-latihan"></div></div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selesai!</b> Kamu sudah mengenal semua bagian aksara Satera Jontal. Sekarang tulis namamu sendiri, lalu jadikan gambar.</p>
+      <a class="tombol" href="../../#alat">Buka alat alih aksara →</a>
+    </div>
+  </section>
+=== skrip
+  const FRASA = [["Sabalong Samalewa", "membangun bersama secara serasi"], ["Tana Samawa", "tanah Sumbawa"], ["Dalam Loka", "istana Kesultanan Sumbawa"], ["Lawas", "puisi lisan Sumbawa"], ["Barapan Kebo", "pacuan kerbau"], ["Kre Alang", "kain songket Sumbawa"]];
+  const ubah = kit.ubahVokal(['a', 'i', 'u', 'e', 'o']);
+  kit.kata(document.getElementById('baca'), FRASA, { ubah });
+  kit.arti(document.getElementById('arti'), FRASA, { jumlah: 5 });
+  kit.kata(document.getElementById('tulis'), FRASA, { mode: 'tulis', ubah });
